@@ -1,26 +1,26 @@
-CREATE TABLE currencies
+CREATE TABLE Currencies
 (
-    id   INTEGER PRIMARY KEY,
-    name VARCHAR(30) UNIQUE NOT NULL,
-    code VARCHAR(3) UNIQUE  NOT NULL,
-    sign VARCHAR(1) UNIQUE  NOT NULL
+    ID       INTEGER PRIMARY KEY,
+    Code     VARCHAR(3) UNIQUE,
+    FullName VARCHAR(30),
+    Sign     VARCHAR(1)
 );
 
-CREATE TABLE exchangeRates
+CREATE TABLE ExchangeRates
 (
-    id                 INTEGER PRIMARY KEY,
-    baseCurrency   INTEGER REFERENCES currencies (id),
-    targetCurrency INTEGER REFERENCES currencies (id),
-    rate               NUMERIC,
-    UNIQUE (baseCurrency, targetCurrency)
+    ID               INTEGER PRIMARY KEY,
+    BaseCurrencyId   INTEGER REFERENCES currencies (id),
+    TargetCurrencyId INTEGER REFERENCES currencies (id),
+    rate             DECIMAL(6),
+    UNIQUE (BaseCurrencyId, TargetCurrencyId)
 );
 
-INSERT INTO currencies (name, code, sign)
-VALUES ('Dollar', 'USD', '$'),
-       ('Euro', 'EUR', '€'),
-       ('Ruble', 'RUB', '₽');
+INSERT INTO currencies (Code, FullName, Sign)
+VALUES ('USD', 'Dollar', '$'),
+       ('EUR', 'Euro', '€'),
+       ('RUB', 'Ruble', '₽');
 
-INSERT INTO exchangeRates (baseCurrency, targetCurrency, rate)
+INSERT INTO ExchangeRates (BaseCurrencyId, TargetCurrencyId, rate)
 VALUES (1, 3, 90.5),
        (2, 3, 98.2);
 
