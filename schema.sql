@@ -1,20 +1,30 @@
-CREATE TABLE currency(
-                         id INTEGER PRIMARY KEY ,
-                         name VARCHAR(3) UNIQUE NOT NULL
+CREATE TABLE currencies
+(
+    id   INTEGER PRIMARY KEY,
+    name VARCHAR(30) UNIQUE NOT NULL,
+    code VARCHAR(3) UNIQUE  NOT NULL,
+    sign VARCHAR(1) UNIQUE  NOT NULL
 );
 
-CREATE TABLE exchange_rates(
-                               id INTEGER PRIMARY KEY,
-                               base_currency_id INTEGER REFERENCES currency(id),
-                               target_currency_id INTEGER REFERENCES currency(id),
-                               course NUMERIC,
-                               UNIQUE(base_currency_id, target_currency_id)
+CREATE TABLE exchangeRates
+(
+    id                 INTEGER PRIMARY KEY,
+    baseCurrency   INTEGER REFERENCES currencies (id),
+    targetCurrency INTEGER REFERENCES currencies (id),
+    rate               NUMERIC,
+    UNIQUE (baseCurrency, targetCurrency)
 );
 
-INSERT INTO currency (id, name) VALUES (1, 'USD'), (2, 'EUR'), (3, 'RUB');
+INSERT INTO currencies (name, code, sign)
+VALUES ('Dollar', 'USD', '$'),
+       ('Euro', 'EUR', '€'),
+       ('Ruble', 'RUB', '₽');
 
-INSERT INTO exchange_rates (base_currency_id, target_currency_id, course) VALUES (1, 3, 90.5);
-INSERT INTO exchange_rates (base_currency_id, target_currency_id, course) VALUES (2, 3, 98.2);
+INSERT INTO exchangeRates (baseCurrency, targetCurrency, rate)
+VALUES (1, 3, 90.5),
+       (2, 3, 98.2);
 
-SELECT * FROM currency;
-SELECT * FROM exchange_rates;
+SELECT *
+FROM currencies;
+SELECT *
+FROM exchangeRates;
