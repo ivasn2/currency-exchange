@@ -10,7 +10,7 @@ public class DatabaseConnection {
         try {
             return DriverManager.getConnection("jdbc:sqlite:currencies.db");
         } catch (SQLException e) {
-            throw new RuntimeException("Некорректное значение параметра", e);
+            throw new RuntimeException("Database connection error", e);
         }
     }
 }
