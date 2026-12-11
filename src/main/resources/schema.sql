@@ -1,4 +1,4 @@
-CREATE TABLE Currencies
+CREATE TABLE  IF NOT EXISTS Currencies
 (
     ID       INTEGER PRIMARY KEY,
     Code     VARCHAR(3) UNIQUE,
@@ -6,7 +6,7 @@ CREATE TABLE Currencies
     Sign     VARCHAR(1)
 );
 
-CREATE TABLE ExchangeRates
+CREATE TABLE  IF NOT EXISTS ExchangeRates
 (
     ID               INTEGER PRIMARY KEY,
     BaseCurrencyId   INTEGER REFERENCES currencies (id),
@@ -15,11 +15,11 @@ CREATE TABLE ExchangeRates
     UNIQUE (BaseCurrencyId, TargetCurrencyId)
 );
 
-INSERT INTO currencies (Code, FullName, Sign)
+INSERT OR IGNORE INTO Currencies (Code, FullName, Sign)
 VALUES ('USD', 'Dollar', '$'),
        ('EUR', 'Euro', '€'),
        ('RUB', 'Ruble', '₽');
 
-INSERT INTO ExchangeRates (BaseCurrencyId, TargetCurrencyId, rate)
+INSERT OR IGNORE INTO ExchangeRates (BaseCurrencyId, TargetCurrencyId, rate)
 VALUES (1, 3, 90.5),
        (2, 3, 98.2);
