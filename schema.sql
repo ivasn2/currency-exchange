@@ -23,8 +23,3 @@ VALUES ('USD', 'Dollar', '$'),
 INSERT INTO ExchangeRates (BaseCurrencyId, TargetCurrencyId, rate)
 VALUES (1, 3, 90.5),
        (2, 3, 98.2);
-
-SELECT *
-FROM currencies;
-SELECT *
-FROM exchangeRates;
