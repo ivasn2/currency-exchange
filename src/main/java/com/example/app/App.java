@@ -10,5 +10,6 @@ public class App
     {
         
         System.out.println(DatabaseConnection.getConnection());
+        DatabaseInitializer.initialize();
     }
 }
