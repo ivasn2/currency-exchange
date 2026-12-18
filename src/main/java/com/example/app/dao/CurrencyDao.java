@@ -1,6 +1,6 @@
 package com.example.app.dao;
 
-import com.example.app.Currency;
+import com.example.app.model.Currency;
 import com.example.app.DatabaseConnection;
 
 import java.sql.*;
