@@ -1,4 +1,3 @@
-
 package com.example.app;
 
 import java.nio.file.Files;
@@ -9,10 +8,7 @@ import java.sql.DriverManager;
 
 public class DatabaseConnection {
 
-    private static final Path DATABASE_PATH =
-            Path.of(System.getProperty("user.home"),
-                    "currency-exchange",
-                    "currencies.db");
+    private static final Path DATABASE_PATH = Path.of(System.getProperty("user.home"), "currency-exchange", "currencies.db");
 
     public static Connection getConnection() {
         try {
