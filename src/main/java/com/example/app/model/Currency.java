@@ -1,9 +1,15 @@
 package com.example.app.model;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Currency {
+
     private int id;
     private String code;
+
+    @SerializedName("name")
     private String fullName;
+
     private String sign;
 
     public Currency(int id, String code, String fullName, String sign) {
