@@ -4,9 +4,14 @@ import com.example.app.model.Currency;
 import com.example.app.dao.CurrencyDao;
 
 import java.util.List;
+import java.util.Optional;
 
 public class CurrencyService {
     public static List<Currency> getAll() {
         return CurrencyDao.findAll();
+    }
+
+    public static Optional<Currency> getByCode(String code) {
+        return CurrencyDao.findByCode(code);
     }
 }
