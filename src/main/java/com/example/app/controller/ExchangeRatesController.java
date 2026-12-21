@@ -18,9 +18,9 @@ public class ExchangeRatesController extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
         Gson gson = new Gson();
-
         try {
             String json = gson.toJson(ExchangeRateService.getAll());
+            resp.setStatus(200);
             resp.setContentType("application/json; charset=UTF-8");
             PrintWriter out = resp.getWriter();
             out.print(json);
@@ -30,6 +30,5 @@ public class ExchangeRatesController extends HttpServlet {
             PrintWriter out = resp.getWriter();
             out.println("{\"message\": \"Database error\"}");
         }
-
     }
 }
