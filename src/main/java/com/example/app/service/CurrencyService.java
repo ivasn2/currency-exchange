@@ -7,11 +7,19 @@ import java.util.List;
 import java.util.Optional;
 
 public class CurrencyService {
+
     public static List<Currency> getAll() {
         return CurrencyDao.findAll();
     }
 
     public static Optional<Currency> getByCode(String code) {
         return CurrencyDao.findByCode(code);
+    }
+
+    public static Optional<Currency> save(String code, String name, String sign) {
+        if (CurrencyDao.findByCode(code).isEmpty()) {
+            return CurrencyDao.save(new Currency(code, name, sign));
+        }
+        throw new RuntimeException("A currency with this code already exists");
     }
 }
