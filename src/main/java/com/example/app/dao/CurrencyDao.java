@@ -42,4 +42,28 @@ public class CurrencyDao {
         }
         return Optional.empty();
     }
+
+    public static Optional<Currency> save(Currency currency) {
+        String sql = "INSERT INTO Currencies (code, FullName, Sign) VALUES (?, ?, ?)";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            statement.setString(1, currency.getCode().toUpperCase());
+            statement.setString(2, currency.getFullName());
+            statement.setString(3, currency.getSign());
+
+            statement.executeUpdate();
+
+            try (ResultSet generatedKeys = statement.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    int id = generatedKeys.getInt(1);
+                    return Optional.of(new Currency(id, currency.getCode(), currency.getFullName(), currency.getSign()));
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return Optional.empty();
+    }
 }
