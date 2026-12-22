@@ -20,6 +20,6 @@ public class CurrencyService {
         if (CurrencyDao.findByCode(code).isEmpty()) {
             return CurrencyDao.save(new Currency(code, name, sign));
         }
-        throw new RuntimeException("A currency with this code already exists");
+        throw new IllegalArgumentException("A currency with this code already exists");
     }
 }
