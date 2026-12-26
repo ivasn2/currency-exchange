@@ -43,9 +43,7 @@ public class CurrenciesController extends HttpServlet {
         String name = req.getParameter("name");
         String sign = req.getParameter("sign");
         try {
-            if (!(code == null || code.isEmpty())
-                    && !(name == null || name.isEmpty())
-                    && !(sign == null || sign.isEmpty())) {
+            if (isNullOrEmpty(code) || (isNullOrEmpty(name)) || (isNullOrEmpty(sign))) {
 
                 Optional<Currency> currencyOptional = CurrencyService.save(code, name, sign);
                 if (currencyOptional.isPresent()) {
@@ -68,5 +66,9 @@ public class CurrenciesController extends HttpServlet {
             PrintWriter out = resp.getWriter();
             out.println("{\"message\": \"Database error\"}");
         }
+    }
+
+    private boolean isNullOrEmpty(String param) {
+        return param == null || param.isEmpty();
     }
 }
